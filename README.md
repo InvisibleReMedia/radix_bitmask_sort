@@ -110,7 +110,7 @@ Donc, le parcourt va être au pire d'ordre O(n) ou moins.
 
 Si la liste d'entrée est [ 2,4,1,3 ] mais que n = 4 et p = 4 alors la liste est de toute façon [ 1, 2, 3, 4 ] et il n'y a rien à calculer.
 
-Si la liste d'entrée est [ 1, 3, 5, 2, 4 ] mais que n = 3 et p = 5 alors c'est impossible car la taille de la liste ne correspond pas.
+Si la liste d'entrée est [ 1, 3, 5, 2, 4 ] mais que n = 3 et p = 5 alors dans ce cas, la liste triée est bien [ 1, 2, 3, 4, 5 ].
 
 Si la liste d'entrée est [ 7, 9, 8, 10 ] et que n = 4 et p = 10 alors comme le premier élément ici est 7 il n'y a pas d'autre groupe possible et la liste triée est [ 7, 8, 9, 10 ].
 
