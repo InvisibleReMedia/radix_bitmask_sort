@@ -31,7 +31,7 @@ C'est un code qui peut être de forme différente, organisé comme on veut mais 
 
 S'inspirant de cette définition, je définis ma liste par une forme condensée traduite par:
 
-Si j'ai la liste [1,2,3] alors mon code est : 1^1, 2^2, 3^3 où les puissances sont simplement l'index des cases, en commençant par l'indice 1. Alors, ce n'est pas tout à fait exact parce qu'il peut y avoir des collisions parce que ce ne sont pas des nombres premiers.
+Si j'ai la liste [1,2,3] alors mon code est : 1^1, 2^2, 3^3 où les puissances sont simplement l'index des cases, en commençant par l'indice 1. Alors, ce n'est pas tout à fait exact parce qu'il peut y avoir des collisions parce que les exposants ne sont pas des nombres premiers.
 
 Et, tant qu'il y a des nombres dans la liste on a un produit de nombres élevés à la puissance du ième indice.
 
