@@ -45,7 +45,7 @@ Si le code de la liste donnée ne correspond pas à celui d'une liste triée, c'
 
 # Interpolation de Lagrange
 
-Si l'on suppose que l'on a les codes de toutes les listes telles que la longueur de la liste et le plus grand nombre dans cette liste est connu et fixé alors
+Si l'on suppose que l'on a les codes de toutes les listes telles que la longueur de la liste et le plus grand nombre dans cette liste sont connus et fixés alors
 on pourrait produire un algorithme d'apprentissage qui permet de construire une fonction mathématique **en calculant la différence entre le code de la liste d'entrée et le code de la liste triée**.
 
 Ainsi, on aurait une fonction mathématique avec un grand nombre de racines qui donnerait toutes les listes triées possibles dans une limite (n, p) où n est le nombre d'éléments de la liste et
