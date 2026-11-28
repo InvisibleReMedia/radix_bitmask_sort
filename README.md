@@ -63,3 +63,95 @@ En effet, on peut tout à fait utiliser **une table de hachage** pour ranger tou
 
 Mais, comment cette table de hachage fonctionnerait ? et comment l'algorithme trouverait la liste triée ?
 
+# Structure de données de groupes
+
+En fait, notre code de la liste triée est le plus grand nombre de toutes les listes non triées.
+
+Et, on a donc un encadrement où le plus petit code est la liste inversée et le plus grand le code de la liste triée.
+
+Cette structure de données est la **table de hachage géométrique structurée par classes d'inversion (le graphe de Cayley du groupe symétrique S_n, aussi appelé le permutaèdre).**
+
+## Exemple:
+
+La liste [ 5, 6, 7 ] est triée. Son code est donc : 5^1 * 6^2 * 7^3.
+
+C'est la plus grande puissance avec le nombre le plus grand qui augmente au maximum le nombre obtenu.
+
+Si la liste n'est pas triée, son code est forcément plus petit.
+
+De plus, le plus petit code est celui de la liste renversée : [ 7, 6, 5 ] = 7^1 * 6^2 * 5^3
+
+Donc, on a déjà un encadrement intéressant car dans ce cas, dès que l'on a trouvé que le code de la liste d'entrée est dans cet encadrement alors on a trouvé la liste triée.
+
+Enfin, le nombre juste plus petit que le code de la liste triée est exactement la même liste que celle triée mais juste avec les deux derniers éléments permutés : [ 5, 7, 6 ]
+
+# Counting Sort arborescent avec liste des groupes d'appartenance
+
+On a deux parties : la construction de départ qui crée la structure de données arborescente et ensuite le traitement de parcours de cette structure pour trouver la liste triée.
+
+La construction de l'arbre est comme un **Counting Sort** et on a donc une liste de p nombres croissants puis ensuite un arbre avec p-1 nombres croissants et ainsi de suite. Le nombre de noeuds est d'ordre polynmial.
+
+Mais, c'est un arbre et sur chaque noeud on construit quels sont les groupes qui sont possibles sur chaque noeud.
+
+Quand on parcourt la liste alors on avance dans l'arbre et dès que l'on n'a plus qu'un seul groupe alors ce groupe et son code est effectivement la liste triée.
+
+## Propriétés
+
+On a un nombre d'éléments dans la liste qui vaut n. On a un nombre entier maximum qui correspond au plus grand nombre possible dans la liste : p.
+
+-Si n = p alors on n'a besoin de rien faire car on a la liste triée en O(1)
+-Si n > p alors c'est impossible car sinon c'est qu'il y a des doublons dans la liste
+-Si n < p alors
+  -on parcourt l'arbre et dès qu'on ne trouve plus qu'un seul groupe, on a fini.
+
+Donc, le parcourt va être au pire d'ordre O(n) ou moins.
+
+## Exemple
+
+Si la liste d'entrée est [ 2,4,1,3 ] mais que n = 4 et p = 4 alors la liste est de toute façon [ 1, 2, 3, 4 ] et il n'y a rien à calculer.
+
+Si la liste d'entrée est [ 1, 3, 5, 2, 4 ] mais que n = 3 et p = 5 alors c'est impossible car la taille de la liste ne correspond pas.
+
+Si la liste d'entrée est [ 7, 9, 8, 10 ] et que n = 4 et p = 10 alors comme le premier élément ici est 7 il n'y a pas d'autre groupe possible que la liste triée est [ 7, 8, 9, 10 ].
+
+Les autres possibilités sont d'aller jusqu'à n ou moins.
+
+# Il y a un truc...
+
+On n'a pas besoin de connaitre le nombre d'éléments n de la liste. On a juste le nombre p qui est le nombre le plus grand dans la liste.
+
+Puisque l'on construit tout l'arbre en entier de p à 1, on a bien toutes les possibilités et si la liste est plus grande que p alors c'est impossible.
+
+Si la taille de la liste est exactement égale à p alors c'est forcément la liste triée [ 1, ...., p ].
+
+Mais, alors ? il n'y a plus qu'un seul groupe : celui de la liste triée avec p éléments.
+
+# Et si la liste est plus petite ?
+
+Si la liste est plus petite alors il n'y a pas tous les éléments de notre liste triée. Il faut donc finalement piocher.
+
+Ben, non, on ne va pas piocher. On va stocker un bitmask sur chaque élément de la liste triée et allumer ce bitmask quand la liste comporte le nombre.
+
+# L'un des algorithmes les plus célèbres et les plus rapides de l'informatique
+
+Il s'agit du **Bit Vector Sort** (ou tri par vecteur de bits / Bitmap Sort), un grand classique célèbre popularisé notamment par **Jon Bentley** dans son livre **Programming Pearls**.
+
+# L'algorithme
+
+Il n'y a plus d'arbre dans cet algorithme. Le seul élément qui compte est un bitmask de p bits qui permet d'enregistrer quels sont les nombres qui sont dans notre liste d'entrée.
+
+Et, quand on a parcouru la liste, il suffit simplement de parcourir le bitmask de p bits pour déterminer les éléments de la liste triée.
+
+# Extension
+
+Si l'on pose p = 256 alors on peut traiter une liste de n éléments inférieur à 255 strictement (comptant le 0) et les trier en O(n).
+
+Et, s'il y a des doublons, on a alors un compteur, un entier suffisamment grand pour traiter de très longues listes de nombres entre 0 et 255.
+
+Et, en C++, on peut définir une structure d'objets qui sélectionne quel élément on traite itérativement. L'algorithme permet alors de trier n'importe quelle structure de donnée et même des chaînes de caractères.
+
+
+
+
+
+
