@@ -41,7 +41,7 @@ Ce que j'attends, c'est de pouvoir trier une liste donnée non triée, la conver
 
 Si le code de la liste donnée correspond au code de la liste triée alors je n'ai pas besoin de calculer quoique ce soit; ma liste est déjà triée.
 
-Si le code de la liste donnée ne correspond pas à celui d'une liste triée, c'est là qu'il y a peut-être moyen de trouver le code qui correspond à la liste.
+Si le code de la liste donnée ne correspond pas à celui d'une liste triée, c'est là qu'il y a peut-être moyen de trouver le code qui correspond à la liste triée.
 
 # Interpolation de Lagrange
 
