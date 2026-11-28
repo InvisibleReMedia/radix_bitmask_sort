@@ -28,10 +28,10 @@ int main() {
 
     // Exemple 2 : Tri d'objets métiers (d'abord par BPM, puis par titre)
     std::vector<Morceau> playlist = {
-        {120, "L'Envol"},
-        {90,  "Coeur noir"},
-        {90,  "Atome"},
-        {110, "Dragon"}
+        {120, "You"},
+        {90,  "Me"},
+        {90,  "Us"},
+        {110, "Them"}
     };
 
     auto morceau_projector = [](const Morceau& m, std::size_t depth) -> std::optional<std::uint8_t> {
