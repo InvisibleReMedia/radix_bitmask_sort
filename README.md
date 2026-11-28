@@ -150,6 +150,10 @@ Pour trier des **chaînes de caractères**, des **nombres à virgule**, des **en
 * **Une projection générique (`key_extractor`) :** En C++20, chaque objet sait exposer lui-même son $i$-ème octet à trier. L'algorithme partitionne la sous-liste, s'arrête dès qu'un sous-groupe contient $\le 1$ élément, et incrémente l'index uniquement sur les sous-listes restantes.
 
 
+# Mise à jour
+
+Le tableau de compteurs ne suffit pas, il faut empiler les objets partiellement égaux côte à côte et donc conserver l'index de leur position pour construire la liste triée avec les doublons.
+
 
 
 
