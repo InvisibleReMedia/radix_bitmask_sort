@@ -152,7 +152,7 @@ Pour trier des **chaînes de caractères**, des **nombres à virgule**, des **en
 
 # Mise à jour
 
-Le tableau de compteurs ne suffit pas, il faut empiler les objets partiellement égaux côte à côte et donc conserver l'index de leur position pour construire la liste triée avec les doublons.
+Le tableau de compteurs ne suffit pas, il faut empiler les objets partiellement égaux côte à côte ou bien conserver l'index de leur position pour construire la liste triée avec les doublons.
 
 
 
