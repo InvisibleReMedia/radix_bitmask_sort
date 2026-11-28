@@ -100,7 +100,7 @@ Quand on parcourt la liste alors on avance dans l'arbre et dès que l'on n'a plu
 On a un nombre d'éléments dans la liste qui vaut n. On a un nombre entier maximum qui correspond au plus grand nombre possible dans la liste : p.
 
 - Si n = p alors on n'a besoin de rien faire car on a la liste triée en O(1)
-- Si n > p alors c'est impossible car sinon c'est qu'il y a des doublons dans la liste
+- Si n > p alors c'est impossible ou bien il y a des doublons
 - Si n < p alors
   - on parcourt l'arbre et dès qu'on ne trouve plus qu'un seul groupe, on a fini.
 
