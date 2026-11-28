@@ -112,7 +112,7 @@ Si la liste d'entrée est [ 2,4,1,3 ] mais que n = 4 et p = 4 alors la liste est
 
 Si la liste d'entrée est [ 1, 3, 5, 2, 4 ] mais que n = 3 et p = 5 alors c'est impossible car la taille de la liste ne correspond pas.
 
-Si la liste d'entrée est [ 7, 9, 8, 10 ] et que n = 4 et p = 10 alors comme le premier élément ici est 7 il n'y a pas d'autre groupe possible que la liste triée est [ 7, 8, 9, 10 ].
+Si la liste d'entrée est [ 7, 9, 8, 10 ] et que n = 4 et p = 10 alors comme le premier élément ici est 7 il n'y a pas d'autre groupe possible et la liste triée est [ 7, 8, 9, 10 ].
 
 Les autres possibilités sont d'aller jusqu'à n ou moins.
 
