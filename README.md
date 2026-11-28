@@ -31,7 +31,7 @@ C'est un code qui peut être de forme différente, organisé comme on veut mais 
 
 S'inspirant de cette définition, je définis ma liste par une forme condensée traduite par:
 
-Si j'ai la liste [1,2,3] alors mon code est : 1^1, 2^2, 3^3 où les puissances sont simplement l'index des cases, en commençant par l'indice 1.
+Si j'ai la liste [1,2,3] alors mon code est : 1^1, 2^2, 3^3 où les puissances sont simplement l'index des cases, en commençant par l'indice 1. Alors, ce n'est pas tout à fait exact parce qu'il peut y avoir des collisions parce que ce ne sont pas des nombres premiers.
 
 Et, tant qu'il y a des nombres dans la liste on a un produit de nombres élevés à la puissance du ième indice.
 
@@ -136,20 +136,18 @@ Ben, non, on ne va pas piocher. On va stocker un bitmask sur chaque élément de
 
 Il s'agit du **Bit Vector Sort** (ou tri par vecteur de bits / Bitmap Sort), un grand classique célèbre popularisé notamment par **Jon Bentley** dans son livre **Programming Pearls**.
 
-# L'algorithme
+# L'algorithme final : du Bit-Vector Sort au `radix_bitmask_sort` (p = 256)
 
-Il n'y a plus d'arbre dans cet algorithme. Le seul élément qui compte est un bitmask de p bits qui permet d'enregistrer quels sont les nombres qui sont dans notre liste d'entrée.
+Il n'y a plus d'arbre dans cet algorithme. Le seul élément qui compte est un **vecteur de bits (`bitmask`)** représentant l'univers des valeurs possibles de `0` à `p - 1` :
+1. Chaque élément rencontré allume simplement son bit de position (`mask |= 1ULL << x`).
+2. Un balayage séquentiel des bits à `1` (accéléré au niveau matériel par l'instruction `std::countr_zero` en C++20) restitue immédiatement la liste triée, sans aucune comparaison entre éléments.
 
-Et, quand on a parcouru la liste, il suffit simplement de parcourir le bitmask de p bits pour déterminer les éléments de la liste triée.
+### Passage à l'échelle en C++20 : $p = 256$ et tri générique par projection
 
-# Extension
-
-Si l'on pose p = 256 alors on peut traiter une liste de n éléments inférieur à 255 strictement (comptant le 0) et les trier en O(n).
-
-Et, s'il y a des doublons, on a alors un compteur, un entier suffisamment grand pour traiter de très longues listes de nombres entre 0 et 255.
-
-Et, en C++, on peut définir une structure d'objets qui sélectionne quel élément on traite itérativement. L'algorithme permet alors de trier n'importe quelle structure de donnée et même des chaînes de caractères.
-
+Pour trier des **chaînes de caractères**, des **nombres à virgule**, des **entiers 64 bits** ou des **objets métiers complexes** (avec doublons possibles), on fixe $p = 256$ (un octet) et on itère cette passe octet par octet :
+* **Un masque d'activité (`uint64_t active_mask` = 32 octets) :** Permet de sauter instantanément tous les seaux vides dans le cache L1 du processeur.
+* **Un tableau de compteurs (`uint32_t count` = 1 Ko) :** Gère un nombre illimité de doublons sans avoir besoin d'une matrice de $256 \times 256$ bits.
+* **Une projection générique (`key_extractor`) :** En C++20, chaque objet sait exposer lui-même son $i$-ème octet à trier. L'algorithme partitionne la sous-liste, s'arrête dès qu'un sous-groupe contient $\le 1$ élément, et incrémente l'index uniquement sur les sous-listes restantes.
 
 
 
