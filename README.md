@@ -146,7 +146,7 @@ Il n'y a plus d'arbre dans cet algorithme. Le seul élément qui compte est un *
 
 Pour trier des **chaînes de caractères**, des **nombres à virgule**, des **entiers 64 bits** ou des **objets métiers complexes** (avec doublons possibles), on fixe $p = 256$ (un octet) et on itère cette passe octet par octet :
 * **Un masque d'activité (`std::array<std::uint64_t, 4>` = 32 octets) :** Permettant de stocker chaque 256 possibilités de la liste triée et s'assure de le garder dans le cache L1.
-* **Un tableau de compteurs (`uint32_t count` = 4 Go) :** Gère un nombre illimité de doublons sans avoir besoin d'une matrice de $256 \times 256$ bits.
+* **Un tableau de compteurs (`std::array<std::uint32_t, 257>` = 4 Go) :** Gère un nombre illimité de doublons sans avoir besoin d'une matrice de $256 \times 256$ bits.
 * **Une projection générique (`key_extractor`) :** En C++20, chaque objet sait exposer lui-même son $i$-ème octet à trier. L'algorithme partitionne la sous-liste, s'arrête dès qu'un sous-groupe contient $\le 1$ élément, et incrémente l'index uniquement sur les sous-listes restantes.
 
 
