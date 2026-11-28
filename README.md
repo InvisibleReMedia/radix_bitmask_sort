@@ -89,7 +89,7 @@ Enfin, le nombre juste plus petit que le code de la liste triée est exactement 
 
 On a deux parties : la construction de départ qui crée la structure de données arborescente et ensuite le traitement de parcours de cette structure pour trouver la liste triée.
 
-La construction de l'arbre est comme un **Counting Sort** et on a donc une liste de p nombres croissants puis ensuite un arbre avec p-1 nombres croissants et ainsi de suite. Le nombre de noeuds est d'ordre polynmial.
+La construction de l'arbre est comme un **Counting Sort** et on a donc une liste de p nombres croissants puis ensuite un arbre avec p-1 nombres croissants et ainsi de suite. Le nombre de noeuds est d'ordre polynomial.
 
 Mais, c'est un arbre et sur chaque noeud on construit quels sont les groupes qui sont possibles sur chaque noeud.
 
